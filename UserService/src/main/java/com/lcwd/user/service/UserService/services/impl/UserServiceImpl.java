@@ -4,6 +4,7 @@ import com.lcwd.user.service.UserService.entities.Hotel;
 import com.lcwd.user.service.UserService.entities.Rating;
 import com.lcwd.user.service.UserService.entities.User;
 import com.lcwd.user.service.UserService.exceptions.ResourceNotFoundException;
+import com.lcwd.user.service.UserService.external.services.HotelService;
 import com.lcwd.user.service.UserService.repositories.UserRepository;
 import com.lcwd.user.service.UserService.services.UserService;
 import org.slf4j.Logger;
@@ -26,6 +27,9 @@ public class UserServiceImpl implements UserService {
 
  @Autowired
  private RestTemplate restTemplate;
+
+ @Autowired
+ private HotelService hotelService;
 
  private Logger logger = LoggerFactory.getLogger(UserService.class);
 
@@ -55,7 +59,8 @@ public class UserServiceImpl implements UserService {
      List<Rating> ratingList = ratings.stream().map(rating -> {
       // api call for hotel service to get the hotel
          ResponseEntity<Hotel> forEntity = restTemplate.getForEntity("http://HOTELSERVICE/hotels/" + rating.getHotelId() , Hotel.class);
-         Hotel hotel = forEntity.getBody();
+//         Hotel hotel = forEntity.getBody(); yeh data aa raha hai rest template se
+         Hotel hotel = hotelService.getHotel(rating.getHotelId());   // yeh aa raha hai feign client se
          logger.info("response status code {} ", forEntity.getStatusCode());
 
          //set the hotel to rating
