@@ -1,0 +1,26 @@
+package com.lwcs.rating.RatingService.service;
+
+import com.lwcs.rating.RatingService.entities.Rating;
+
+import java.util.List;
+
+public interface RatingService {
+
+
+    //create
+    Rating create(Rating rating);
+
+
+    //get all ratings
+    List<Rating> getAllRatings();
+
+
+    //get rating by user id
+    List<Rating> getRatingByUserId(String userId);
+
+    //get all by hotel
+    List<Rating> getRatingByHotelId(String hotelId);
+
+    void deleteAll();
+
+}
