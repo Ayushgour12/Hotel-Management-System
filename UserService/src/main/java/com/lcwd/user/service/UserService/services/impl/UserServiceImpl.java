@@ -56,11 +56,21 @@ public class UserServiceImpl implements UserService {
 
      List<Rating> ratings =  Arrays.stream(ratingsOfUser).toList();
 
+     if(ratings == null || ratings.isEmpty()) {
+         logger.info("Ratings not found for user with id {} ", userId);
+         throw new ResourceNotFoundException("Ratings not found for user with id " + userId);
+     }
+
      List<Rating> ratingList = ratings.stream().map(rating -> {
       // api call for hotel service to get the hotel
          ResponseEntity<Hotel> forEntity = restTemplate.getForEntity("http://HOTELSERVICE/hotels/" + rating.getHotelId() , Hotel.class);
 //         Hotel hotel = forEntity.getBody(); yeh data aa raha hai rest template se
          Hotel hotel = hotelService.getHotel(rating.getHotelId());   // yeh aa raha hai feign client se
+
+         if(hotel == null) {
+            logger.info("Hotel with id {} not found", rating.getHotelId());
+            throw new ResourceNotFoundException("Hotel with id " + rating.getHotelId() + " not found");
+         }
          logger.info("response status code {} ", forEntity.getStatusCode());
 
          //set the hotel to rating
