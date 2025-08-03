@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: API-GATEWAY
+  config:
+    import: optional:configserver:http://localhost:8085
 
   main:
     web-application-type: reactive
@@ -26,11 +28,4 @@ spring:
           predicates:
             - Path=/ratings/**
 
-eureka:
-  client:
-    fetch-registry: true
-    register-with-eureka: true
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
-  instance:
-    prefer-ip-address: true
+
